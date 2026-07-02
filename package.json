@@ -1,0 +1,23 @@
+{
+  "name": "pep-wasm",
+  "version": "1.0.0",
+  "description": "PEP image format decompressor in WebAssembly",
+  "type": "module",
+  "main": "index.js",
+  "files": [
+    "index.js",
+    "pep.wasm",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "wat2wasm src/pep.wat -o pep.wasm",
+    "postbuild": "npx -y wasm-opt -Os -c --low-memory-unused --enable-simd --enable-multivalue --enable-bulk-memory --strip-dwarf --strip-producers -o pep.wasm pep.wasm && node scripts/report-size.cjs",
+    "serve": "python3 -m http.server 8080"
+  },
+  "devDependencies": {
+    "wabt": "^1.0.36"
+  },
+  "keywords": ["pep", "wasm", "webassembly", "image", "decompressor"],
+  "author": "Martin Ericsson",
+  "license": "MIT"
+}
